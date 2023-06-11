@@ -21,13 +21,16 @@ func (d *Differ) diffString(path []string, a, b reflect.Value, parent interface{
 		return ErrTypeMismatch
 	}
 
+	t := EQUAL
 	if a.String() != b.String() {
-		if a.CanInterface() {
-			// If a and/or b is of a type that is an alias for String, store that type in changelog
-			d.cl.Add(UPDATE, path, exportInterface(a), exportInterface(b), parent)
-		} else {
-			d.cl.Add(UPDATE, path, a.String(), b.String(), parent)
-		}
+		t = UPDATE
+	}
+
+	if a.CanInterface() {
+		// If a and/or b is of a type that is an alias for String, store that type in changelog
+		d.cl.Add(t, path, exportInterface(a), exportInterface(b), parent)
+	} else {
+		d.cl.Add(t, path, a.String(), b.String(), parent)
 	}
 
 	return nil

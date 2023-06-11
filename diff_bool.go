@@ -21,9 +21,12 @@ func (d *Differ) diffBool(path []string, a, b reflect.Value, parent interface{})
 		return ErrTypeMismatch
 	}
 
+	t := EQUAL
 	if a.Bool() != b.Bool() {
-		d.cl.Add(UPDATE, path, exportInterface(a), exportInterface(b), parent)
+		t = UPDATE
 	}
+
+	d.cl.Add(t, path, exportInterface(a), exportInterface(b), parent)
 
 	return nil
 }

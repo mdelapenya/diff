@@ -23,12 +23,15 @@ func (d *Differ) diffUint(path []string, a, b reflect.Value, parent interface{})
 		return ErrTypeMismatch
 	}
 
+	t := EQUAL
 	if a.Uint() != b.Uint() {
-		if a.CanInterface() {
-			d.cl.Add(UPDATE, path, exportInterface(a), exportInterface(b), parent)
-		} else {
-			d.cl.Add(UPDATE, path, a.Uint(), b.Uint(), parent)
-		}
+		t = UPDATE
+	}
+
+	if a.CanInterface() {
+		d.cl.Add(t, path, exportInterface(a), exportInterface(b), parent)
+	} else {
+		d.cl.Add(t, path, a.Uint(), b.Uint(), parent)
 	}
 
 	return nil

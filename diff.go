@@ -21,6 +21,8 @@ const (
 	UPDATE = "update"
 	// DELETE represents when an element has been removed
 	DELETE = "delete"
+	// EQUAL represents when an element is equal
+	EQUAL = "equal"
 )
 
 // DiffType represents an enum with all the supported diff types

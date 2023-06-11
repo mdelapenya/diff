@@ -28,9 +28,12 @@ func (d *Differ) diffTime(path []string, a, b reflect.Value) error {
 	au := exportInterface(a).(time.Time).UnixNano()
 	bu := exportInterface(b).(time.Time).UnixNano()
 
+	t := EQUAL
 	if au != bu {
-		d.cl.Add(UPDATE, path, exportInterface(a), exportInterface(b))
+		t = UPDATE
 	}
+
+	d.cl.Add(t, path, exportInterface(a), exportInterface(b))
 
 	return nil
 }
